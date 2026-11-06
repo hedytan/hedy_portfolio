@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import Image from "next/image";
 
 const previews = [
@@ -13,8 +13,16 @@ const previews = [
 
 export default function PortfolioIntro() {
   const cancel = useRef(() => {});
-  const [visible, setVisible] = useState(true);
-  useEffect(() => {
+  const [visible, setVisible] = useState(false);
+  useLayoutEffect(() => {
+    const navigation = performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined;
+    const reload = navigation?.type === "reload";
+    if (reload) {
+      history.scrollRestoration = "manual";
+      history.replaceState(history.state, "", window.location.pathname + window.location.search);
+      sessionStorage.removeItem("scroll:/");
+      window.scrollTo({ top: 0, left: 0, behavior: "instant" as ScrollBehavior });
+    }
     const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
     let timer = 0;
     const finish = () => {
@@ -23,8 +31,11 @@ export default function PortfolioIntro() {
     };
     cancel.current = finish;
     if (preference.matches || window.location.hash || window.scrollY > 80) { finish(); return; }
+    setVisible(true);
     // Only the artwork moves. The visitor keeps control of page scrolling.
     timer = window.setTimeout(() => { finish(); window.dispatchEvent(new Event("portfolio-intro-complete")); }, 6200);
+    const onScroll = () => { if (window.scrollY > 40) finish(); };
+    window.addEventListener("scroll", onScroll, { passive: true });
     const key = (e: KeyboardEvent) => { if (e.key === "Escape" || e.key === "Tab") finish(); };
     window.addEventListener("keydown", key);
     window.addEventListener("wheel", finish, { passive: true, once: true });
@@ -32,6 +43,7 @@ export default function PortfolioIntro() {
     preference.addEventListener("change", finish);
     return () => {
       clearTimeout(timer);
+      window.removeEventListener("scroll", onScroll);
       window.removeEventListener("keydown", key);
       window.removeEventListener("wheel", finish);
       window.removeEventListener("touchmove", finish);

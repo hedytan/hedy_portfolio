@@ -62,7 +62,7 @@ export default function WorksRing() {
       {!reduced && <button className="orbit-replay" onClick={playing ? stop : play}>{playing ? "Skip motion ↗" : "Replay motion ↻"}</button>}
     </div>
     <div className="constellation-layout">
-    <div className="constellation-title"><span>SELECTED WORK</span><h2>UX/UI<br />Portfolio</h2><p>Five projects. Different ways<br />to make everyday life feel better.</p></div>
+    <div className="constellation-title"><h2>UX/UI<br />Portfolio</h2></div>
     <ul ref={stage} className="orbit-stage" onFocusCapture={stop}>
       {projects.map((p, i) => {
         const f = folders[p.slug];

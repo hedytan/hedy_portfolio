@@ -5,6 +5,11 @@ import Lenis from "@studio-freight/lenis";
 // Wraps the app in Lenis smooth-scroll (the Framer-like inertia feel).
 export default function SmoothScroll({ children }: { children: React.ReactNode }) {
   useEffect(() => {
+    const home = window.location.pathname === "/";
+    if (home) {
+      history.scrollRestoration = "manual";
+      sessionStorage.removeItem("scroll:/");
+    }
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const lenis = new Lenis({
@@ -19,11 +24,11 @@ export default function SmoothScroll({ children }: { children: React.ReactNode }
     if ("scrollRestoration" in history) history.scrollRestoration = "manual";
     const key = `scroll:${window.location.pathname}`;
     const saved = sessionStorage.getItem(key);
-    if (saved && !window.location.hash) {
+    if (!home && saved && !window.location.hash) {
       const y = parseFloat(saved);
       if (y > 0) requestAnimationFrame(() => lenis.scrollTo(y, { immediate: true }));
     }
-    const saveScroll = () => sessionStorage.setItem(key, String(window.scrollY));
+    const saveScroll = () => { if (window.location.pathname !== "/") sessionStorage.setItem(key, String(window.scrollY)); };
     window.addEventListener("scroll", saveScroll, { passive: true });
     window.addEventListener("beforeunload", saveScroll);
 
