@@ -1,7 +1,7 @@
 "use client";
 
 import { useLayoutEffect, useRef, useState } from "react";
-import Image from "next/image";
+import ProjectCover from "./ProjectCover";
 
 const previews = [
   ["resonance", "Resonance"],
@@ -56,7 +56,7 @@ export default function PortfolioIntro() {
     <div className="intro-role"><span>UX/UI</span><span>Designer</span></div>
     <div className="intro-projects" aria-hidden="true">
       {previews.map(([slug, label], i) => <div className={`intro-shot intro-shot-${i}`} key={slug}>
-        <div className="intro-shot-image"><Image src={`/folders/${slug}.jpg`} alt="" fill sizes="(max-width:600px) 130px, 210px" priority /></div>
+        <div className="intro-shot-image"><ProjectCover slug={slug} /></div>
         <span>{label}</span>
       </div>)}
     </div>

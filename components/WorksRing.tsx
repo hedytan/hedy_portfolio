@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import Image from "next/image";
+import ProjectCover from "./ProjectCover";
 import Link from "next/link";
 import { projects } from "@/lib/projects";
 
@@ -71,9 +71,9 @@ export default function WorksRing() {
           <Link href={p.href} className="orbit-folder" aria-label={`${f.label} — ${f.lines[1]}. Open case study.`}>
 
             <span className="orbit-paper">
-              <span className="orbit-image" style={{ background: f.bg }}><Image src={f.img} alt="" width={f.w} height={f.h} sizes="(max-width:600px) 42vw, 300px" /></span>
+              <span className="orbit-image" style={{ background: f.bg }}><ProjectCover slug={p.slug} /></span>
               <span className="orbit-meta">{f.lines[0]}</span>
-              <span className="project-name">{f.label} <span aria-hidden="true">↗</span></span>
+              <span className="project-name"><span className="project-title">{f.label}</span> <span aria-hidden="true">↗</span></span>
               <strong>{f.lines[1]}</strong>
               <span className="orbit-open">View project <span aria-hidden="true">↗</span></span>
             </span>

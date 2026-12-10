@@ -1,4 +1,4 @@
-.hp{--paper:#0b0b0c;--ink:#ecebe5;--blue:#9a9dff;--hot:#ff4d3d;min-height:100vh;background-color:var(--paper);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");color:var(--ink);font-family:var(--font-mono),monospace;font-size:13px;line-height:1.7}
+.hp{--paper:#0b0b0c;--ink:#ecebe5;--blue:#A9C7E8;--hot:#A9C7E8;min-height:100vh;background-color:var(--paper);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");color:var(--ink);font-family:var(--font-mono),monospace;font-size:13px;line-height:1.7}
 .hp a{color:inherit;text-decoration:none}
 .hp a:focus-visible,.hp button:focus-visible,.ws-stage:focus-visible{outline:2px solid var(--blue);outline-offset:4px}
 
@@ -215,7 +215,7 @@ html.motion-ready .hp-bigname{transition:transform .5s cubic-bezier(.3,1,.4,1)}
 .fd-arrow{display:inline-block;transition:transform 220ms var(--ease-settle)}
 .fd-link:hover .fd-arrow,.fd-link:focus-visible .fd-arrow{transform:translateX(5px)}
 .fd-link:active .fd-print{transform:translateY(2px) rotate(0deg)}
-.hp a:focus-visible,.hp-nav a:focus-visible,.pp-card:focus-visible{outline:2px solid #ff4d3d;outline-offset:6px;border-radius:2px}
+.hp a:focus-visible,.hp-nav a:focus-visible,.pp-card:focus-visible{outline:2px solid #A9C7E8;outline-offset:6px;border-radius:2px}
 .hp-nav:focus-within{transform:none;opacity:1}
 .hp-nav:focus-within a{pointer-events:auto}
 .hp-nav a{min-height:44px;display:inline-flex;align-items:center}
@@ -270,10 +270,10 @@ html.motion-ready .hp-bigname{transition:transform .5s cubic-bezier(.3,1,.4,1)}
 .intro-projects{position:absolute;inset:0;pointer-events:none}
 .intro-role{position:absolute;inset:0;display:flex;align-items:center;justify-content:space-between;padding:0 6vw;font-family:var(--font-display),sans-serif;font-size:clamp(28px,5vw,76px);text-transform:uppercase;animation:role-orbit 6.2s both}
 .intro-shot{position:absolute;left:50%;top:44%;width:clamp(96px,12vw,165px);padding:5px 5px 8px;background:#eeece5;color:#171717;box-shadow:0 12px 26px #0005;animation-duration:6.2s;animation-fill-mode:both;animation-timing-function:linear;will-change:transform;--orbit-x:23vw}
-.intro-shot-image{position:relative;aspect-ratio:1.35;background:#161619}.intro-shot-image img{object-fit:contain}
+.intro-shot-image{position:relative;aspect-ratio:1.35;background:transparent}.intro-shot-image img{object-fit:contain}
 .intro-shot>span{display:block;font-size:9px;padding-top:6px}
 .intro-skip{pointer-events:auto;position:absolute;right:6vw;bottom:30px;font:inherit;font-size:11px;min-height:44px;color:#aaa8a2}
-.intro-skip:hover{color:#ff4d3d}.intro-skip:focus-visible{outline:2px solid #ff4d3d;outline-offset:4px}
+.intro-skip:hover{color:#A9C7E8}.intro-skip:focus-visible{outline:2px solid #A9C7E8;outline-offset:4px}
 .hp:has(.portfolio-intro) .hp-nav{opacity:0;pointer-events:none}
 .hp:has(.portfolio-intro) .hp-badge .bd{animation:badge-arrive 1.4s 4.6s both;transform-origin:50% 0}
 .hp:has(.portfolio-intro) .hp-bigname{animation:name-land 6.2s both;transition:none}
@@ -534,13 +534,13 @@ html.motion-ready .hp-bigname{transition:transform .5s cubic-bezier(.3,1,.4,1)}
 .constellation-work .orbit-item:nth-child(5){left:60%;top:590px}
 .hp .constellation-work .orbit-folder{color:#ecebe5;transform:none}
 .constellation-work .orbit-paper{background:none;padding:0;border:0;border-radius:0;box-shadow:none}
-.constellation-work .orbit-image{height:190px;border:1px solid #ffffff14;box-shadow:none;background:#101012!important;transition:transform .45s cubic-bezier(.22,1,.36,1)}
+.constellation-work .orbit-image{height:190px;border:0;box-shadow:none;background:transparent!important;transition:transform .45s cubic-bezier(.22,1,.36,1)}
 .constellation-work .orbit-meta{font-size:10px;color:#aaa8a2;margin-top:16px}
 .project-name{display:flex;justify-content:space-between;align-items:center;font-size:15px;font-weight:500;margin-bottom:5px}
-.project-name>span{font-size:14px;transition:transform .25s ease}
+.project-name>span[aria-hidden]{font-size:14px;transition:transform .25s ease}
 .constellation-work .orbit-paper strong{font-size:11px;color:#aaa8a2;font-weight:400;min-height:0}
 .constellation-work .orbit-open{display:none}
-@media(hover:hover){.constellation-work .orbit-folder:hover .orbit-image{transform:translateY(-5px)}.constellation-work .orbit-folder:hover .project-name{color:var(--hot)}.constellation-work .orbit-folder:hover .project-name>span{transform:translate(3px,-3px)}}
+@media(hover:hover){.constellation-work .orbit-folder:hover .orbit-image{transform:translateY(-5px)}.constellation-work .orbit-folder:hover .project-name{color:var(--hot)}.constellation-work .orbit-folder:hover .project-name>span[aria-hidden]{transform:translate(3px,-3px)}}
 @media(max-width:650px){
  .constellation-title{position:relative;left:auto;top:auto;transform:none;width:100%;padding:20px 0 42px}
  .constellation-title h2{font-size:44px}.constellation-title h2 br{display:none}.constellation-title h2 br::after{content:' '}
@@ -549,13 +549,25 @@ html.motion-ready .hp-bigname{transition:transform .5s cubic-bezier(.3,1,.4,1)}
  .constellation-work .orbit-item:last-child{grid-column:1 / -1;width:calc(50% - 10px);justify-self:center}
  .constellation-work .orbit-image{height:150px}.project-name{font-size:12px}
 }
-@media(prefers-reduced-motion:reduce){.constellation-work .orbit-image,.project-name>span{transition:none}}
+@media(prefers-reduced-motion:reduce){.constellation-work .orbit-image,.project-name>span[aria-hidden]{transition:none}}
 
 /* Unframed opening artwork continues down beyond the viewport. */
-.intro-shot{padding:0;background:#101012;box-shadow:none}
+.intro-shot{padding:0;background:transparent;box-shadow:none}
 .intro-shot-image{height:100%;min-height:90px;aspect-ratio:1.35}
 .intro-shot>span{display:none}
 
 /* Give the badge flip a soft acceleration and a quiet landing. */
 .bd-card{transition:transform 950ms cubic-bezier(.45,0,.2,1)}
 @media(prefers-reduced-motion:reduce){.bd-card{transition:none}}
+
+/* A quiet, familiar link cue, also available when navigating by keyboard. */
+.hp .project-title,.hp-nav a,.ab-copy a,.dt a,.orbit-replay,.intro-skip{
+ text-decoration-line:underline;text-decoration-color:transparent;text-decoration-thickness:1px;text-underline-offset:5px;
+ transition:color .18s ease,text-decoration-color .18s ease;
+}
+@media(hover:hover){
+ .hp .orbit-folder:hover .project-title,.hp-nav a:hover,.ab-copy a:hover,.dt a:hover,.orbit-replay:hover,.intro-skip:hover{color:var(--hot);text-decoration-color:currentColor}
+}
+.hp .orbit-folder:focus-visible .project-name,.hp-nav a:focus-visible,.ab-copy a:focus-visible,.dt a:focus-visible,.orbit-replay:focus-visible,.intro-skip:focus-visible{color:var(--hot)}
+.hp .orbit-folder:focus-visible .project-title,.hp-nav a:focus-visible,.ab-copy a:focus-visible,.dt a:focus-visible,.orbit-replay:focus-visible,.intro-skip:focus-visible{text-decoration-color:currentColor}
+@media(prefers-reduced-motion:reduce){.hp .project-title,.hp-nav a,.ab-copy a,.dt a,.orbit-replay,.intro-skip{transition:none}}
