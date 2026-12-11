@@ -31,8 +31,8 @@ export default function PortfolioIndex() {
       <PolaroidPile shots={[
         { src: "/about/onigiri.jpg", alt: "Hedy with an onigiri", caption: "foodie", x: 0, y: 0, r: -4, focus: "50% 35%" },
         { src: "/about/breakfast.jpg", alt: "Hedy holding a strawberry cake, with a matcha drink beside her", caption: "strawberry cake lover", x: 175, y: 25, r: 5, focus: "50% 50%" },
-        { src: "/about/matcha.jpg", alt: "Two matcha drinks on a wooden table", caption: "matcha holic", x: 0, y: 215, r: 3 },
-        { src: "/about/baby.jpg", alt: "Hedy as a baby", caption: "happy kid, always", x: 175, y: 250, r: 2, focus: "50% 30%" },
+        { src: "/about/matcha.jpg", alt: "Two matcha drinks on a wooden table", caption: "matcha holic", x: 0, y: 205, r: 3 },
+        { src: "/about/baby.jpg", alt: "Hedy as a baby", caption: "happy kid, always", x: 175, y: 215, r: 2, focus: "50% 30%" },
       ]} />
     <div className="dt about-details" aria-label="Education and skills">
       <div className="dt-col">

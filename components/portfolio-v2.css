@@ -695,3 +695,26 @@ html.reveal-ready:not(.has-scrolled) .hp .wl-page{opacity:1;transform:none}
  .auto-drop-intro .screen-intro-title{padding:0 7vw}
  .hp .constellation-work .orbit-stage{padding-top:18px}
 }
+
+/* Balance the visible gaps around the centered badge, not the word widths. */
+.auto-drop-intro .screen-intro-title h1 span:first-child{position:relative;left:clamp(12px,3vw,40px)}
+.auto-drop-intro .screen-intro-title h1 span:last-child{position:relative;left:clamp(12px,2.4vw,32px)}
+@media(max-width:700px){
+ .auto-drop-intro .screen-intro-title h1 span:first-child,
+ .auto-drop-intro .screen-intro-title h1 span:last-child{left:8px}
+}
+
+/* Desktop About: readable introduction, separate photo area, details below. */
+@media(min-width:801px){
+ .hp .ab{max-width:1160px;min-height:100svh;padding:80px 32px 36px;grid-template-columns:minmax(0,1.25fr) minmax(340px,1fr);grid-template-rows:minmax(410px,1fr) auto;align-content:stretch;align-items:center;gap:28px 64px}
+ .hp .ab-copy h2{font-size:clamp(40px,4vw,54px);margin-bottom:24px;letter-spacing:-.025em}
+ .hp .ab-copy p{font-size:16px;line-height:1.75;max-width:52ch;margin-bottom:18px;color:#c1bfb9}
+ .hp .ab .pp{height:410px;width:340px;justify-self:center;align-self:center}
+ .hp .ab .pp-card{width:135px}
+ .hp .about-details{align-self:end;padding-top:24px;grid-template-columns:1.25fr 1fr;gap:64px}
+ .hp .about-details .dt-col{font-size:12px;line-height:1.65}
+ .hp .about-details h3{font-size:12px;margin-bottom:14px;letter-spacing:.12em}
+ .hp .about-details .dt-item{margin-bottom:12px}
+ .hp .about-details .dt-item:last-child{margin-bottom:0}
+ .hp .about-details ul{gap:7px 20px}
+}
