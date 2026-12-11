@@ -571,3 +571,127 @@ html.motion-ready .hp-bigname{transition:transform .5s cubic-bezier(.3,1,.4,1)}
 .hp .orbit-folder:focus-visible .project-name,.hp-nav a:focus-visible,.ab-copy a:focus-visible,.dt a:focus-visible,.orbit-replay:focus-visible,.intro-skip:focus-visible{color:var(--hot)}
 .hp .orbit-folder:focus-visible .project-title,.hp-nav a:focus-visible,.ab-copy a:focus-visible,.dt a:focus-visible,.orbit-replay:focus-visible,.intro-skip:focus-visible{text-decoration-color:currentColor}
 @media(prefers-reduced-motion:reduce){.hp .project-title,.hp-nav a,.ab-copy a,.dt a,.orbit-replay,.intro-skip{transition:none}}
+
+/* Scroll-led opening, followed by complete viewport-sized chapters. */
+.screen-intro{height:200svh;position:relative;--intro-progress:0}
+.screen-intro-sticky{position:sticky;top:0;height:100svh;min-height:560px;overflow:clip;display:grid;place-items:center}
+.screen-intro-title{position:absolute;text-align:center;opacity:clamp(0,calc(1 - var(--intro-progress)*2.4),1);transform:translateY(calc(var(--intro-progress)*-32vh));pointer-events:none}
+.screen-intro-title p{font-size:12px;letter-spacing:.16em;color:#aaa8a2;margin:0 0 24px}
+.screen-intro-title h1{font-family:var(--font-display),sans-serif;font-size:clamp(76px,13vw,180px);font-weight:500;line-height:.9;text-transform:uppercase;margin:0 0 32px}
+.screen-intro-title a{pointer-events:auto;font-size:12px}
+.screen-intro-badge{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;transform:translateY(calc((1 - var(--intro-progress))*-115svh))}
+.screen-intro-badge .bd{width:100%;height:420px;max-width:600px}
+.screen-badge-name{position:absolute;bottom:12%;left:0;right:0;text-align:center;font:500 clamp(60px,12vw,160px)/1 var(--font-display),sans-serif;text-transform:uppercase;margin:0;pointer-events:none}
+.screen-next{position:absolute;bottom:5%;left:50%;transform:translateX(-50%);font-size:12px;white-space:nowrap}
+.screen-badge-anchor{position:absolute;top:100svh;left:0}
+.hp .constellation-work{height:100svh;min-height:680px;max-width:1200px;padding:76px 28px 24px;display:flex;flex-direction:column;justify-content:center;scroll-margin-top:0}
+.hp .orbit-heading{flex:0 0 36px;margin:0}
+.hp .orbit-heading .wl-label{margin:0}
+.hp .constellation-layout{flex:1;min-height:0}
+.hp .constellation-work .orbit-stage{height:100%;min-height:0}
+.hp .constellation-work .orbit-item{width:27%;left:36.5%;top:0}
+.hp .constellation-work .orbit-item:nth-child(2){left:0;top:25%}
+.hp .constellation-work .orbit-item:nth-child(3){left:73%;top:25%}
+.hp .constellation-work .orbit-item:nth-child(4){left:15%;top:65%}
+.hp .constellation-work .orbit-item:nth-child(5){left:58%;top:65%}
+.hp .constellation-work .orbit-image{height:clamp(95px,16svh,190px);aspect-ratio:auto}
+.hp .constellation-work .cover-render{object-fit:contain}
+.hp .constellation-title{top:45%;width:38%;transform:translate(-50%,-50%)}
+.hp .constellation-title h2{font-size:clamp(30px,4vw,56px);margin:0}
+.hp .orbit-meta{margin-top:5px}
+.hp .project-name{font-size:14px;margin-bottom:2px}
+.hp .constellation-work .orbit-paper strong{font-size:10px}
+html.reveal-ready:not(.has-scrolled) .hp .wl-page{opacity:1;transform:none}
+.hp .ab{min-height:100svh;max-width:1120px;padding:84px 28px 40px;gap:20px 60px;grid-template-columns:1.2fr 1fr;grid-template-rows:auto auto;align-content:center;scroll-margin-top:0}
+.hp .ab-copy h2{margin-bottom:20px}
+.hp .ab-copy p{max-width:54ch;font-size:12px;margin-bottom:12px}
+.hp .ab .pp{height:340px}
+.hp .ab .pp-card{width:clamp(110px,10vw,135px)}
+.hp .about-details{grid-column:1/-1;display:grid;grid-template-columns:1.2fr 1fr;gap:60px;border-top:1px solid #ffffff18;margin:0;padding:24px 0 0}
+.hp .about-details .dt-col{display:block;padding:0;border:0;background:none;font-size:11px}
+.hp .about-details h3{font-size:11px;margin:0 0 12px}
+.hp .about-details .dt-item{margin:0 0 12px}
+.hp .about-details ul{display:flex;flex-direction:row;flex-wrap:wrap;gap:4px 18px}
+.contact-screen{min-height:100svh;max-width:1120px;margin:auto;padding:90px 28px 0;display:flex;flex-direction:column;justify-content:space-between;scroll-margin-top:0}
+.contact-content{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:18px}
+.contact-eyebrow{font-size:11px;letter-spacing:.18em;color:#aaa8a2;margin:0}
+.contact-content h2{font:500 clamp(64px,10vw,130px)/1 var(--font-sans),sans-serif;letter-spacing:-.06em;margin:0 0 8px}
+.contact-content p:not(.contact-eyebrow){max-width:36ch;color:#aaa8a2;margin:0 0 16px}
+.contact-email{font-size:clamp(16px,2.5vw,27px)}
+.contact-location{font-size:11px;color:#aaa8a2;margin-top:18px}
+.contact-screen .hp-foot{width:100%;padding:30px 0;max-width:none}
+.hp .contact-content a,.hp .screen-intro a{text-decoration:underline;text-decoration-color:transparent;text-underline-offset:6px;transition:color .18s,text-decoration-color .18s}
+.hp .contact-content a:hover,.hp .contact-content a:focus-visible,.hp .screen-intro a:hover,.hp .screen-intro a:focus-visible{color:var(--hot);text-decoration-color:currentColor}
+@media(max-width:650px){
+ .screen-intro-sticky{min-height:520px}.screen-badge-name{bottom:14%;font-size:76px}
+ .hp .constellation-work{padding:76px 22px 24px;min-height:720px}
+ .hp .constellation-title{position:relative;top:auto;left:auto;width:100%;transform:none;padding:8px 0 20px}
+ .hp .constellation-title h2{font-size:32px}
+ .hp .constellation-work .orbit-stage{display:grid;grid-template-columns:1fr 1fr;gap:16px 20px;height:auto}
+ .hp .constellation-work .orbit-item,.hp .constellation-work .orbit-item:nth-child(n){position:relative;left:auto;top:auto;width:100%;grid-column:auto}
+ .hp .constellation-work .orbit-item:last-child{grid-column:1/-1;width:calc(50% - 10px);justify-self:center}
+ .hp .constellation-work .orbit-image{height:clamp(84px,13svh,125px)}
+ .hp .constellation-work .orbit-paper strong{display:none}.hp .project-name{font-size:12px}.hp .orbit-meta{font-size:9px}
+ .hp .ab{padding:80px 22px 40px;grid-template-columns:1fr;gap:24px}
+ .hp .ab .pp{width:min(100%,340px);justify-self:center;height:310px}
+ .hp .ab .pp-card{width:115px}
+ .hp .about-details{grid-template-columns:1fr;gap:24px}
+ .contact-screen{padding:80px 22px 0}.contact-screen .hp-foot{flex-direction:row;font-size:9px}
+}
+@media(prefers-reduced-motion:reduce){
+ .screen-intro{height:auto}.screen-intro-sticky{position:relative;height:auto;min-height:0;display:block;overflow:visible}
+ .screen-intro-title,.screen-intro-badge{position:relative;min-height:100svh;transform:none;opacity:1;display:flex;flex-direction:column;justify-content:center;align-items:center}
+ .screen-intro-title{pointer-events:auto}.screen-badge-anchor{top:100svh}
+}
+
+/* Restore the wide opening typography; scroll controls the badge's eased landing. */
+.screen-intro-title{width:100%;padding:0 6vw}
+.screen-intro-title h1{display:flex;align-items:center;justify-content:space-between;gap:24px;font-size:clamp(48px,7vw,110px);margin:32px 0 44px}
+.screen-intro-badge{transform:translateY(calc((1 - var(--badge-progress,0))*-115svh))}
+@media(min-width:651px){
+ .hp .constellation-work{min-height:560px}
+ .hp .ab{gap:18px 50px;padding-top:74px;padding-bottom:28px}
+ .hp .ab .pp{height:clamp(260px,39svh,340px)}
+ .hp .about-details{padding-top:18px}
+}
+@media(max-width:650px){.screen-intro-title h1{font-size:clamp(40px,9vw,64px);gap:12px}.screen-intro-title p{font-size:10px}}
+@media(prefers-reduced-motion:reduce){.screen-intro-badge{transform:none}}
+
+/* Automatic spring entrance, settled into a single opening screen. */
+.auto-drop-intro{height:100svh;min-height:560px}
+.auto-drop-intro .screen-intro-sticky{position:relative;height:100%;min-height:560px}
+.auto-drop-intro .screen-intro-title{opacity:0;transform:none;pointer-events:none}
+.auto-drop-intro .screen-intro-badge{position:absolute;min-height:0;transform:none;flex-direction:row;transform-origin:50% 0}
+@media(max-width:650px){.auto-drop-intro,.auto-drop-intro .screen-intro-sticky{min-height:540px}}
+
+/* The role opens a space for the badge and remains on both sides. */
+.auto-drop-intro .screen-intro-title{opacity:1;inset:0;padding:0 5vw;display:flex;align-items:center;z-index:1}
+.auto-drop-intro .screen-intro-title h1{width:100%;margin:0;gap:18px;font-size:clamp(38px,5.5vw,84px);line-height:1}
+.auto-drop-intro .screen-intro-title h1 span{display:block;white-space:nowrap}
+.auto-drop-intro .screen-intro-title p{position:absolute;top:calc(50% - 110px);left:0;right:0;opacity:0;margin:0}
+.auto-drop-intro .screen-intro-badge{z-index:2;pointer-events:none}
+.auto-drop-intro .screen-intro-badge .bd-card,.auto-drop-intro .screen-next{pointer-events:auto}
+@media(max-width:700px){
+ .auto-drop-intro .screen-intro-title{padding:0 4vw}
+ .auto-drop-intro .screen-intro-title h1{font-size:clamp(22px,5.4vw,38px)}
+ .auto-drop-intro .screen-intro-badge .bd{transform:scale(.72);transform-origin:center}
+ .auto-drop-intro .screen-intro-title p{top:calc(50% - 80px)}
+}
+
+/* Keep the role close to the hanging card without colliding with it. */
+.auto-drop-intro .screen-intro-title{padding:0 max(5vw,calc((100% - 790px)/2))}
+.hp .ab{position:relative;isolation:isolate}
+.hp .ab .pp{z-index:5;overflow:visible;pointer-events:none}
+.hp .ab .pp-card{pointer-events:auto}
+/* Five projects, one clear heading, no empty center reserved for a title. */
+@media(min-width:651px){
+ .hp .constellation-work .orbit-stage{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));align-items:center;gap:14px 30px}
+ .hp .constellation-work .orbit-item,.hp .constellation-work .orbit-item:nth-child(n){position:relative;left:auto;top:auto;width:100%;grid-column:span 2}
+ .hp .constellation-work .orbit-item:nth-child(4){grid-column:2 / span 2}
+ .hp .constellation-work .orbit-item:nth-child(5){grid-column:4 / span 2}
+ .hp .constellation-work .orbit-image{height:clamp(110px,23svh,240px)}
+}
+@media(max-width:650px){
+ .auto-drop-intro .screen-intro-title{padding:0 7vw}
+ .hp .constellation-work .orbit-stage{padding-top:18px}
+}

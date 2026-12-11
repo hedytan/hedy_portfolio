@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef } from "react";
 import ProjectCover from "./ProjectCover";
 import Link from "next/link";
 import { projects } from "@/lib/projects";
@@ -18,25 +18,21 @@ const folders: Record<string, { label: string; lines: string[]; img: string; w: 
 export default function WorksRing() {
   const stage = useRef<HTMLUListElement>(null);
   const animations = useRef<Animation[]>([]);
-  const [playing, setPlaying] = useState(false);
-  const [reduced, setReduced] = useState(false);
   const stop = useCallback(() => {
     animations.current.forEach(a => a.cancel());
     animations.current = [];
-    setPlaying(false);
   }, []);
   const play = useCallback(() => {
     stop();
     const list = stage.current;
     if (!list || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const cards = Array.from(list.children) as HTMLElement[];
-    setPlaying(true);
     const batch = cards.map((card, i) => {
-      const inward = [0, 100, -100, 75, -75][i];
+      const inward = [0, 24, -24, 16, -16][i];
       return card.animate([
-        { transform: `translate(${inward}px,-160px) scale(.92)`, opacity: 0 },
+        { transform: `translate(${inward}px,42px) scale(.98)`, opacity: 0 },
         { transform: "translate(0,0) scale(1)", opacity: 1 }
-      ], { duration: 1300, delay: i * 90, easing: "cubic-bezier(.22,1,.36,1)", fill: "both" });
+      ], { duration: 850, delay: i * 65, easing: "cubic-bezier(.22,1,.36,1)", fill: "both" });
     });
     animations.current = batch;
     Promise.all(batch.map(a => a.finished)).then(() => {
@@ -46,7 +42,7 @@ export default function WorksRing() {
 
   useEffect(() => {
     const media = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const preference = () => { setReduced(media.matches); if (media.matches) stop(); };
+    const preference = () => { if (media.matches) stop(); };
     preference();
     media.addEventListener("change", preference);
     const observer = new IntersectionObserver(entries => {
@@ -58,11 +54,8 @@ export default function WorksRing() {
   }, [play, stop]);
 
   return <section className="wl wl-page constellation-work" id="work" aria-label="Portfolios">
-    <div className="orbit-heading"><h2 className="wl-label">PORTFOLIOS</h2>
-      {!reduced && <button className="orbit-replay" onClick={playing ? stop : play}>{playing ? "Skip motion ↗" : "Replay motion ↻"}</button>}
-    </div>
+    <div className="orbit-heading"><h2 className="wl-label">Portfolio</h2></div>
     <div className="constellation-layout">
-    <div className="constellation-title"><h2>UX/UI<br />Portfolio</h2></div>
     <ul ref={stage} className="orbit-stage" onFocusCapture={stop}>
       {projects.map((p, i) => {
         const f = folders[p.slug];

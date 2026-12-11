@@ -18,13 +18,39 @@ export default function PolaroidPile({ shots }: { shots: Shot[] }) {
   const constrain = (i: number, x: number, y: number) => {
     const parent = pile.current;
     const card = parent?.children[i] as HTMLElement | undefined;
-    return { x: Math.max(8, Math.min(x, (parent?.clientWidth ?? 340) - (card?.offsetWidth ?? 155) - 8)),
-      y: Math.max(8, Math.min(y, (parent?.clientHeight ?? 470) - (card?.offsetHeight ?? 220) - 8)) };
+    const area = parent?.closest(".ab") as HTMLElement | null;
+    const origin = parent?.getBoundingClientRect();
+    const bounds = (area ?? parent)?.getBoundingClientRect();
+    const minX = bounds && origin ? bounds.left - origin.left + 12 : 8;
+    const minY = bounds && origin ? bounds.top - origin.top + 72 : 8;
+    const maxX = bounds && origin ? bounds.right - origin.left - (card?.offsetWidth ?? 155) - 12 : 180;
+    const maxY = bounds && origin ? bounds.bottom - origin.top - (card?.offsetHeight ?? 220) - 12 : 250;
+    return { x: Math.max(minX, Math.min(x, maxX)), y: Math.max(minY, Math.min(y, maxY)) };
   };
   useEffect(() => {
     const observer = new ResizeObserver(() => setPos(ps => ps.map((p, i) => constrain(i, p.x, p.y))));
     if (pile.current) observer.observe(pile.current);
     return () => observer.disconnect();
+  }, []);
+  useEffect(() => {
+    const node = pile.current;
+    if (!node) return;
+    const media = matchMedia("(prefers-reduced-motion: reduce)");
+    let animations: Animation[] = [];
+    const observer = new IntersectionObserver(entries => {
+      if (!entries.some(e => e.isIntersecting)) return;
+      observer.disconnect();
+      if (media.matches) return;
+      animations = Array.from(node.children).map((card, i) => card.animate([
+        { opacity: 0, translate: "0 32px" }, { opacity: 1, translate: "0 0" }
+      ], { duration: 950, delay: i * 160, easing: "cubic-bezier(.22,1,.36,1)", fill: "backwards" }));
+    }, { threshold: .2 });
+    observer.observe(node);
+    const stop = () => animations.forEach(a => a.cancel());
+    node.addEventListener("pointerdown", stop);
+    node.addEventListener("focusin", stop);
+    media.addEventListener("change", stop);
+    return () => { observer.disconnect(); stop(); node.removeEventListener("pointerdown", stop); node.removeEventListener("focusin", stop); media.removeEventListener("change", stop); };
   }, []);
   const down = (i: number) => (e: React.PointerEvent) => {
     if (!e.isPrimary || e.button !== 0) return;

@@ -68,6 +68,19 @@ export default function Badge() {
     return () => { cancelAuto(); window.removeEventListener("portfolio-intro-complete", demonstrate); window.removeEventListener("scroll", onScroll); };
   }, []);
 
+  useEffect(() => {
+    const land = () => {
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || st.current.drag) return;
+      st.current.y = 18;
+      st.current.vy = 240;
+      st.current.a = -.08;
+      st.current.w = 1.1;
+      wake.current();
+    };
+    window.addEventListener("badge-land", land);
+    return () => window.removeEventListener("badge-land", land);
+  }, []);
+
   const angleAt = (e: React.PointerEvent) => {
     const r = rig.current!.parentElement!.getBoundingClientRect();
     const dx = e.clientX - (r.left + r.width / 2), dy = Math.max(40, e.clientY - r.top);
